@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import { createPortal } from "react-dom";
 
 export interface ModalProps {
@@ -19,6 +19,7 @@ export function Modal({
   title,
   size = "md",
 }: ModalProps) {
+  const titleId = useId();
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -29,12 +30,14 @@ export function Modal({
     if (isOpen) {
       document.addEventListener("keydown", handleEscape);
       document.body.style.overflow = "hidden";
+
+      return () => {
+        document.removeEventListener("keydown", handleEscape);
+        document.body.style.overflow = "unset";
+      };
     }
 
-    return () => {
-      document.removeEventListener("keydown", handleEscape);
-      document.body.style.overflow = "unset";
-    };
+    return undefined;
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -63,15 +66,12 @@ export function Modal({
         `}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={title ? "modal-title" : undefined}
+        aria-labelledby={title ? titleId : undefined}
       >
         {/* Header */}
         {title && (
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-            <h2
-              id="modal-title"
-              className="text-xl font-semibold text-gray-900"
-            >
+            <h2 id={titleId} className="text-xl font-semibold text-gray-900">
               {title}
             </h2>
             <button
@@ -85,7 +85,7 @@ export function Modal({
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                aria-label="Close icon"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
