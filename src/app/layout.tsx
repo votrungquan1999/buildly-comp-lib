@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Buildly Component Library",
   description:
-    "A modern, beautiful React component library built with Next.js 15, TypeScript, and Tailwind CSS",
+    "A modern, beautiful React component library built with Next.js 16, TypeScript, and Tailwind CSS",
 };
 
 export default function RootLayout({

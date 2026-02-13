@@ -17,7 +17,7 @@ export default function Home() {
             Buildly Component Library
           </h1>
           <p className="text-gray-600 mt-2">
-            Premium React components built with Next.js 15 & Tailwind CSS v4
+            Premium React components built with Next.js 16 & Tailwind CSS v4
           </p>
           <div className="flex gap-2 justify-center mt-4">
             <Badge variant="primary">TypeScript</Badge>
